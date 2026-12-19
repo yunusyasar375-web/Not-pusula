@@ -21,13 +21,13 @@ jobs:
           node-version: 22
 
       - name: Bagimliliklari kur
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Web arayuzunu derle
         run: npm run build
 
       - name: Electron araclarini hazirla
-        run: npm install --no-save --no-audit --no-fund electron electron-builder
+        run: npm install --legacy-peer-deps --no-save --no-audit --no-fund electron electron-builder
 
       - name: Windows .exe paketini uret
         env:
@@ -60,13 +60,13 @@ jobs:
           java-version: '21'
 
       - name: Bagimliliklari kur
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Web arayuzunu derle
         run: npm run build
 
       - name: Capacitor araclarini hazirla
-        run: npm install --no-save --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
+        run: npm install --legacy-peer-deps --no-save --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
 
       - name: Capacitor yapilandirmasini olustur
         run: |
