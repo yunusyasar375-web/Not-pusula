@@ -1,0 +1,113 @@
+name: NotPusula EXE ve APK Derleme
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-windows-exe:
+    name: Windows (.exe) Olustur
+    runs-on: windows-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bagimliliklari kur
+        run: npm install --no-audit --no-fund
+
+      - name: Web arayuzunu derle
+        run: npm run build
+
+      - name: Electron araclarini hazirla
+        run: npm install --no-save --no-audit --no-fund electron electron-builder
+
+      - name: Windows .exe paketini uret
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: NotPusula Windows EXE yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: NotPusula-Windows-EXE
+          path: release/*.exe
+          if-no-files-found: error
+
+  build-android-apk:
+    name: Android (.apk) Olustur
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Java 21 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Bagimliliklari kur
+        run: npm install --no-audit --no-fund
+
+      - name: Web arayuzunu derle
+        run: npm run build
+
+      - name: Capacitor araclarini hazirla
+        run: npm install --no-save --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Capacitor yapilandirmasini olustur
+        run: |
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.notpusula.offline",
+            "appName": "NotPusula",
+            "webDir": "dist",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+
+      - name: Android projesini olustur ve esitle
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Uygulama simgesini guncelle
+        run: |
+          for dir in android/app/src/main/res/mipmap-*; do
+            case "$dir" in
+              *anydpi*) continue ;;
+            esac
+            if [ -d "$dir" ]; then
+              [ -f "$dir/ic_launcher.png" ] && cp public/pwa-192x192.png "$dir/ic_launcher.png"
+              [ -f "$dir/ic_launcher_round.png" ] && cp public/pwa-192x192.png "$dir/ic_launcher_round.png"
+              [ -f "$dir/ic_launcher_foreground.png" ] && cp public/pwa-maskable-512x512.png "$dir/ic_launcher_foreground.png"
+            fi
+          done
+
+      - name: Android APK derle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: NotPusula Android APK yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: NotPusula-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+{
+  "name": "NotPusula",
+  "description": "Çevrim dışı PDF ve Word not analizörü, çıkmış soru tahmincisi ve renkli çalışma stüdyosu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NotPusula">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0d6e78" />
+      <stop offset="100%" stop-color="#05424a" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <g transform="translate(96, 118)">
+    <path d="M16 32 C64 20, 118 24, 152 44 L152 232 C118 214, 64 210, 16 222 Z" fill="#fef9ec" />
+    <path d="M304 32 C256 20, 202 24, 168 44 L168 232 C202 214, 256 210, 304 222 Z" fill="#fef9ec" />
+    <path d="M148 164 L268 18 L184 188 L64 252 Z" fill="#f59e0b" stroke="#05424a" stroke-width="10" stroke-linejoin="round" />
+    <circle cx="166" cy="136" r="14" fill="#05424a" />
+  </g>
+</svg>
